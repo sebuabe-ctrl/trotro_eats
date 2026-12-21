@@ -1,0 +1,15 @@
+{
+  "@@locale": "tw",
+  "menuTitle": "Nnuane",
+  "ordersTitle": "Nea mato",
+  "profileTitle": "Me ho nsɛm",
+  "cartTitle": "Wo kɛntɛn",
+  "cartEmpty": "Biribi nni wo kɛntɛn mu.",
+  "addToCart": "Fa gu kɛntɛn mu",
+  "placeOrder": "Tɔ",
+  "signIn": "Kɔ mu",
+  "signOut": "Fi mu",
+  "language": "Kasa",
+  "offline": "Intanɛt nni hɔ. Yɛrekyerɛ nea yɛakora.",
+  "greeting": "Akwaaba, {name}"
+}

@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function role() {
+      return request.auth.token.get('role', 'customer');
+    }
+    function isVendorOf(vendorId) {
+      return signedIn() && role() == 'vendor'
+        && request.auth.token.get('vendorId', '') == vendorId;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /vendors/{vendorId} {
+      allow read: if signedIn();
+      allow write: if isVendorOf(vendorId);
+    }
+
+    match /{path=**}/meals/{mealId} {
+      allow read: if signedIn();
+    }
+
+    match /vendors/{vendorId}/meals/{mealId} {
+      allow write: if isVendorOf(vendorId);
+    }
+
+    match /vendors/{vendorId}/reviews/{reviewId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && role() == 'customer'
+        && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5;
+    }
+
+    match /orders/{orderId} {
+      allow create: if false;
+      allow read: if isOwner(resource.data.customerId)
+        || isVendorOf(resource.data.vendorId)
+        || (role() == 'rider' && resource.data.riderId == request.auth.uid);
+      allow update: if isVendorOf(resource.data.vendorId)
+        || (role() == 'rider' && resource.data.riderId == request.auth.uid);
+      allow delete: if false;
+    }
+
+    match /riders/{uid} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid) && role() == 'rider';
+    }
+
+    match /users/{uid}/notifications/{id} {
+      allow read, update: if isOwner(uid);
+    }
+  }
+}

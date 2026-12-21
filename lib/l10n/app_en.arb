@@ -1,0 +1,18 @@
+{
+  "@@locale": "en",
+  "menuTitle": "Menu",
+  "ordersTitle": "My orders",
+  "profileTitle": "Profile",
+  "cartTitle": "Your cart",
+  "cartEmpty": "Your cart is empty.",
+  "addToCart": "Add to cart",
+  "placeOrder": "Place order",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "language": "Language",
+  "offline": "You are offline. Showing saved data.",
+  "greeting": "Welcome, {name}",
+  "@greeting": {
+    "placeholders": { "name": { "type": "String" } }
+  }
+}
