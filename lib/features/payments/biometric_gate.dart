@@ -13,6 +13,9 @@ class BiometricGate {
         localizedReason: reason,
         biometricOnly: true,
       );
+    } on LocalAuthException {
+      // local_auth 3 reports Cancel, lockout and similar errors this way.
+      return false;
     } on PlatformException {
       return false;
     }
